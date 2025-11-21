@@ -23,3 +23,53 @@
   gap: 10px;
   margin-top: 10px;
 }
+
+.task-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-edit input,
+.task-edit textarea {
+  width: 95%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.task-edit input:focus,
+.task-edit textarea:focus {
+  border-color: #3498db;
+}
+
+.task-edit textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+/* Botones de guardar/cancelar */
+.task-edit button {
+  padding: 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.task-edit button:nth-child(3) {
+  background: #2ecc71;
+  color: white;
+}
+
+.task-edit button:nth-child(4) {
+  background: #e74c3c;
+  color: white;
+}
+
+.task-edit button:hover {
+  opacity: 0.9;
+}
