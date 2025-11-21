@@ -1,0 +1,14 @@
+.board-container {
+  padding: 30px;
+}
+
+.board-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.board-columns {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}

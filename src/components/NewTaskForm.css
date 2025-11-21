@@ -1,0 +1,25 @@
+.task-form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-input,
+.task-textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.task-btn {
+  padding: 10px;
+  border: none;
+  background-color: #ddd;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.task-btn:hover {
+  background-color: #ccc;
+}
