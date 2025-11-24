@@ -4,27 +4,27 @@ import { KanbanContext } from "./KanbanContext";
 const KanbanProvider = ({ children }) => {
 
 
-  const [tasks, setTasks] = useState(null); 
-  
+  const [tasks, setTasks] = useState(null);
 
-  
+
+
   const [search, setSearch] = useState("");
 
-  
+
   useEffect(() => {
-    
+
     const saved = localStorage.getItem("kanban-data");
 
     if (saved) {
-      
+
       const parsed = JSON.parse(saved);
 
-      
+
       setTasks(parsed);
-      return; 
+      return;
     }
 
-   
+
     fetch("https://dummyjson.com/todos?limit=20")
       .then(res => res.json())
       .then(data => {
@@ -45,7 +45,7 @@ const KanbanProvider = ({ children }) => {
           else newState.todo.push(task);
         });
 
-       
+
         setTasks(newState);
       });
   }, []);
@@ -77,6 +77,18 @@ const KanbanProvider = ({ children }) => {
     }));
   };
 
+  const editTask = (id, column, newTitle, newDescription) => {
+    setTasks(prev => ({
+      ...prev,
+      [column]: prev[column].map(task =>
+        task.id === id
+          ? { ...task, title: newTitle, description: newDescription }
+          : task
+      )
+    }));
+  };
+
+
   if (!tasks) {
     return <div>Cargando...</div>;
   }
@@ -88,7 +100,8 @@ const KanbanProvider = ({ children }) => {
         addTask,
         moveTask,
         search,
-        setSearch
+        setSearch,
+        editTask
       }}
     >
       {children}

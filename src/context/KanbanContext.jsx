@@ -3,3 +3,4 @@ import { createContext } from "react";
 
 // Exporto el contexto para poder usarlo con useContext
 export const KanbanContext = createContext();
+
